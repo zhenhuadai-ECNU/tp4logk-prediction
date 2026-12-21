@@ -248,6 +248,7 @@ class TrainerPlus3:
                 self.report_msg("[Step {}] Train Loss: {:.6f} | Train RMSE: {:.6f} | lr: {}".format(self.global_step, self.train_loss, self.train_rmse, learning_rates))
             if self.global_step % self.validate_every == 0:
                 val_loss, val_rmse = self.evaluate(val_loader)
+                self.model.train()
                 self.val_loss = val_loss
                 self.val_rmse = val_rmse
                 self.report_msg("[Step {}] Val Loss: {:.6f} | Val RMSE: {:.6f}".format(self.global_step, val_loss, val_rmse))
